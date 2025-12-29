@@ -203,8 +203,13 @@ def parse_model(d, ch):  # model_dict, input_channels(3)
     no = na * (nc + 5)  # number of outputs = anchors * (classes + 5)
 
     layers, save, c2 = [], [], ch[-1]  # layers, savelist, ch out
+    module_map = {
+        'Conv': Conv, 'Bottleneck': Bottleneck, 'SPP': SPP, 'DWConv': DWConv,
+        'MixConv2d': MixConv2d, 'Focus': Focus, 'CrossConv': CrossConv,
+        'BottleneckCSP': BottleneckCSP, 'C3': C3, 'Concat': Concat, 'Detect': Detect
+    }
     for i, (f, n, m, args) in enumerate(d['backbone'] + d['head']):  # from, number, module, args
-        m = eval(m) if isinstance(m, str) else m  # eval strings
+        m = module_map[m] if isinstance(m, str) else m  # map strings to classes
         for j, a in enumerate(args):
             try:
                 args[j] = eval(a) if isinstance(a, str) else a  # eval strings

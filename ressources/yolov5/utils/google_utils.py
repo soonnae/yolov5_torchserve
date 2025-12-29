@@ -11,8 +11,8 @@ import torch
 
 def gsutil_getsize(url=''):
     # gs://bucket/file size https://cloud.google.com/storage/docs/gsutil/commands/du
-    s = subprocess.check_output('gsutil du %s' % url, shell=True).decode('utf-8')
-    return eval(s.split(' ')[0]) if len(s) else 0  # bytes
+    s = subprocess.check_output(['gsutil', 'du', url]).decode('utf-8')
+    return int(s.split(' ')[0]) if len(s) else 0  # bytes
 
 
 def attempt_download(weights):
